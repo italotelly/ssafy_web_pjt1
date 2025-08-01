@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>포트폴리오</title>
+    <link rel="stylesheet" href="style2.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ===============================
+       🌟 네비게이션 바
+  ================================ -->
+    <header class="navbar">
+      <div class="logo">My Portfolio</div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ===============================
+       🌟 Hero 섹션
+  ================================ -->
+    <section id="home" class="hero">
+      <!-- 왼쪽 -->
+      <div class="hero-left hero-image">
+        <img src="./img/img2.jpg" alt="Profile Image" />
+        <h1>안녕하세요, <span>류광철</span>입니다</h1>
+        <p>
+          임베디드 SW 개발자 지망생<br />영상처리 및 시스템 최적화 연구 경험
+          보유
+        </p>
+        <a href="img/img2_1.jpg" download class="btn-download"
+          >자세히 보기</a
+        >
+      </div>
+
+      <!-- 오른쪽 학력/경력 -->
+      <div class="hero-right">
+        <h2>학력 & 경력</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="date">2025.07 ~</span>
+            SSAFY Embedded Robot Track
+          </div>
+          <div class="timeline-item">
+            <span class="date">2023.03 - 2025.06</span>
+            육군 통신소대장 (중위 만기 전역)
+          </div>
+          <div class="timeline-item">
+            <span class="date">2022.08 - 2023.02</span>
+            인하대학교 디지털 시스템 설계 연구실 학부연구생
+          </div>
+          <div class="timeline-item">
+            <span class="date">2019.03 - 2023.02</span>
+            인하대학교 정보통신공학과
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================
+       🌟 Skills
+  ================================ -->
+    <section id="skills" class="section alt-bg">
+      <div class="section-box">
+        <h2>보유 기술</h2>
+        <div class="skills-grid">
+          <div class="skill-card">C++ / CUDA</div>
+          <div class="skill-card">MPEG Codec</div>
+          <div class="skill-card">영상 데이터 압축</div>
+          <div class="skill-card">임베디드 시스템</div>
+          <div class="skill-card">Python / OpenCV</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================
+       🌟 Projects
+  ================================ -->
+    <section id="projects" class="section">
+      <div class="section-box">
+        <h2>프로젝트</h2>
+        <div class="project-card">
+          <h3>Light Field 기반 스트리밍 지연시간 최적화</h3>
+          <p>
+            GPU CUDA 기반 프레임 보간 및 프레임 수 축소를 통한 지연 시간 20%
+            감소 실험 수행
+          </p>
+        </div>
+        <div class="project-card">
+          <h3>동적 메시 데이터 압축</h3>
+          <p>
+            Micro Image 변환 기법 적용, 기존 대비 압축 효율 15~25% 개선 (ICEIC
+            2023 발표)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================
+       🌟 Contact
+  ================================ -->
+    <section id="contact" class="section alt-bg">
+      <div class="section-box">
+        <h2>연락처</h2>
+        <div class="content">
+          📧 이메일:
+          <a href="mailto:fbrhkdcjf1@naver.com">fbrhkdcjf1@naver.com</a><br />
+          <div>📱 연락처: 010-9791-9913</div>
+          <img class="git" src="./img/github.png" alt="QR code" />
+          깃허브:
+          <a href="https://github.com/italotelly">italotelly</a><br />
+          <img src="./img/gwang.chul_qr.png" alt="QR code" />
+        </div>
+      </div>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>

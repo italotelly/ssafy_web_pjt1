@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>듀오 개발자 포트폴리오</title>
+    <style>
+      /* 기본 스타일 초기화 및 설정 */
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        font-family: "Poppins", sans-serif;
+        box-sizing: border-box;
+        background-color: #f4f4f4;
+        overflow-x: hidden; /* 가로 스크롤바 방지 */
+      }
+
+      *,
+      *:before,
+      *:after {
+        box-sizing: inherit;
+      }
+
+      /* 포트폴리오 전체 컨테이너 */
+      .portfolio-container {
+        display: flex; /* Flexbox를 사용하여 자식 요소들을 가로로 배치 */
+        width: 100%;
+        min-height: 100vh; /* 화면 전체 높이를 차지하도록 설정 */
+        transition: all 0.5s ease-in-out;
+      }
+
+      /* 각 개발자 섹션 공통 스타일 */
+      .developer-section {
+        flex: 1; /* 모든 섹션이 1:1 비율로 공간을 차지 */
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        transition: flex 0.7s ease, filter 0.7s ease; /* flex 값과 필터 효과에 애니메이션 적용 */
+        overflow: hidden;
+        color: black;
+        position: relative;
+        cursor: pointer;
+      }
+      .developer-section * {
+        cursor: inherit;
+      }
+
+      .developer-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-size: cover;
+        background-position: center;
+        transition: transform 0.7s ease;
+        z-index: 0;
+      }
+
+      /* 각 섹션의 배경 이미지 및 색상 설정 */
+      #dev1::before {
+        background-image: linear-gradient(135deg, #ccf2d8, #f0fff4);
+      }
+
+      #dev2::before {
+        background-image: linear-gradient(135deg, #e3f2fd, #f1f8ff);
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* 마우스를 올렸을 때의 동작 */
+      .portfolio-container:hover .developer-section:hover {
+        flex: 2.5; /* 마우스를 올린 섹션은 2.5배 커짐 */
+        filter: none; /* 필터 효과 제거 */
+      }
+
+      .portfolio-container:hover .developer-section:hover::before {
+        transform: scale(1.05);
+      }
+
+      .portfolio-container:hover .developer-section:not(:hover) {
+        filter: grayscale(80%); /* 마우스를 올리지 않은 섹션은 흑백 처리 */
+      }
+
+      /* 프로필 사진 */
+      .profile-pic {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 4px solid white;
+        object-fit: cover;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        transition: transform 0.5s ease;
+      }
+      .profile-pic:hover {
+        transform: scale(1.1);
+      }
+
+      .developer-section:hover .profile-pic {
+        transform: scale(1.1);
+      }
+
+      h2 {
+        margin: 10px 0 5px 0;
+        font-size: 2.2rem;
+      }
+
+      .title {
+        font-size: 1.2rem;
+        font-weight: 300;
+        color: black;
+        margin-bottom: 20px;
+      }
+
+      .description {
+        max-width: 400px;
+        margin-bottom: 25px;
+        line-height: 1.6;
+      }
+
+      /* 기술 스택 리스트 */
+      .skills {
+        list-style: none;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 30px;
+      }
+
+      .skills li {
+        background-color: rgba(0, 0, 0, 0.05);
+        padding: 8px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        transition: background-color 0.3s ease;
+      }
+
+      .skills li:hover {
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+
+      /* 포트폴리오 버튼 */
+      .portfolio-btn {
+        background-color: white;
+        color: #333;
+        padding: 12px 25px;
+        text-decoration: none;
+        border-radius: 30px;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        display: inline-block;
+      }
+
+      #dev1 .portfolio-btn {
+        color: #303863;
+      }
+      #dev2 .portfolio-btn {
+        color: #633930;
+      }
+
+      .portfolio-btn:hover {
+        background-color: #f0f0f0;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .page-footer {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+        color: white;
+        text-align: center;
+        padding: 10px 0;
+        font-size: 0.85rem;
+        z-index: 100;
+      }
+      .page-footer p {
+        margin: 0;
+      }
+      .content-container1 {
+        background-color: rgb(236, 255, 243);
+        border-radius: 10px;
+        padding: 10px;
+        margin: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .content-container2 {
+        background-color: rgb(247, 250, 255);
+        border-radius: 10px;
+        padding: 10px;
+        margin: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* 반응형 디자인 (모바일 화면) */
+      @media (max-width: 768px) {
+        .portfolio-container {
+          flex-direction: column; /* 가로 배치를 세로 배치로 변경 */
+        }
+
+        /* 모바일에서는 hover 효과로 크기 변경하지 않음 */
+        .portfolio-container:hover .developer-section:hover {
+          flex: 1;
+        }
+
+        .portfolio-container:hover .developer-section:hover::before {
+          transform: none;
+        }
+
+        .portfolio-container:hover .developer-section:not(:hover) {
+          filter: none; /* 흑백 필터 제거 */
+        }
+
+        .developer-section {
+          padding: 50px 20px;
+          min-height: 50vh; /* 세로 모드에서 각 섹션이 최소 높이를 가지도록 */
+        }
+
+        h2 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="portfolio-container">
+      <!-- 개발자 1 섹션 -->
+      <section
+        class="developer-section"
+        id="dev1"
+        onclick="location.href='dev1.html'"
+      >
+        <div class="content">
+          <!-- [수정된 부분] img 태그를 a 태그로 감싸 깃허브 링크를 추가했습니다. -->
+          <!-- 'href' 안의 주소를 실제 깃허브 주소로 변경하세요. -->
+          <a
+            href="https://github.com/meanyong"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="img/img1.jpg"
+              alt="개발자 1 사진"
+              class="profile-pic"
+              onerror="this.onerror=null;this.src='https://placehold.co/150x150/CCCCCC/FFFFFF?text=Image';"
+            />
+          </a>
+
+          <h2>박민영 (Minyeong Park)</h2>
+          <p class="title">백엔드 개발자🔧</p>
+
+          <div class="content-container1">
+            <p class="description">
+              안정적이고 확장 가능한 시스템 아키텍쳐를 설계하고 구현하는 데 깊은
+              흥미를 가지고 있습니다.
+            </p>
+            <ul class="skills">
+              <li>
+                <a
+                  href="https://github.com/2024-2-Capstone-design-Team1/backend"
+                  style="color: black; text-decoration: none"
+                  >Java/Spring</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/dzcoffee/Redo "
+                  style="color: black; text-decoration: none"
+                  >Python/FastAPI</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/2024-2-Capstone-design-Team1/Frontend"
+                  style="color: black; text-decoration: none"
+                  >Dart/Flutter</a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/sj102300/w-get"
+                  style="color: black; text-decoration: none"
+                  >JavaScript</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <a href="dev1.html" class="portfolio-btn">포트폴리오 더보기</a>
+        </div>
+      </section>
+
+      <!-- 개발자 2 섹션 -->
+      <section
+        class="developer-section"
+        id="dev2"
+        onclick="location.href='dev2.html'"
+      >
+        <div class="content">
+          <!-- [수정된 부분] img 태그를 a 태그로 감싸 깃허브 링크를 추가했습니다. -->
+          <!-- 'href' 안의 주소를 실제 깃허브 주소로 변경하세요. -->
+          <a
+            href="https://github.com/italotelly"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img
+              src="img/img2.jpg"
+              alt="개발자 2 사진"
+              class="profile-pic"
+              onerror="this.onerror=null;this.src='https://placehold.co/150x150/CCCCCC/FFFFFF?text=Image';"
+            />
+          </a>
+          <h2>류광철 (Gwangcheol Ryu)</h2>
+          <p class="title">임베디드 개발자⚙️</p>
+
+          <div class="content-container2">
+            <p class="description">
+              견고한 하드웨어 제어와 유연한 소프트웨어 확장을 함께 추구하는
+              임베디드 개발자입니다.
+            </p>
+            <ul class="skills">
+              <li>C++ / CUDA</li>
+              <li>Ros</li>
+              <li>Node.js</li>
+              <li>Embedded Linux</li>
+            </ul>
+          </div>
+          <a href="dev2.html" class="portfolio-btn">포트폴리오 더보기</a>
+        </div>
+      </section>
+    </div>
+
+    <footer class="page-footer">
+      <p>프로필 이미지를 클릭하면 깃허브로 즉시 이동</p>
+    </footer>
+  </body>
+</html>
